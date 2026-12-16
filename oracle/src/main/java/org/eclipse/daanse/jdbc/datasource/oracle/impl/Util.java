@@ -13,6 +13,7 @@
 */
 package org.eclipse.daanse.jdbc.datasource.oracle.impl;
 
+import java.sql.SQLException;
 import java.util.Map;
 import java.util.function.Consumer;
 
@@ -57,7 +58,7 @@ public class Util {
         if (defaultRowPrefetch > 0) {
             try {
                 ds.setConnectionProperty("oracle.jdbc.defaultRowPrefetch", Integer.toString(defaultRowPrefetch));
-            } catch (java.sql.SQLException e) {
+            } catch (SQLException e) {
                 throw new IllegalStateException("could not set oracle.jdbc.defaultRowPrefetch", e);
             }
         }

@@ -28,6 +28,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.ServiceScope;
 import org.osgi.service.metatype.annotations.Designate;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.sqlite.SQLiteDataSource;
 
@@ -35,7 +36,7 @@ import org.sqlite.SQLiteDataSource;
 @Component(service = DataSource.class, scope = ServiceScope.SINGLETON, configurationPid = Constants.PID_DATASOURCE)
 @DataSourceMetaData(subprotocol = Constants.SUBPROTOCOL)
 public class DataSourceService extends AbstractDataSource {
-    private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(DataSourceService.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(DataSourceService.class);
 
     private SQLiteDataSource ds;
 

@@ -39,6 +39,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.ServiceScope;
 import org.osgi.service.metatype.annotations.Designate;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Designate(ocd = DsConfig.class, factory = true)
@@ -47,7 +48,7 @@ import org.slf4j.LoggerFactory;
 @DataSourceMetaData(subprotocol = Constants.SUBPROTOCOL)
 public class OSDataSource extends AbstractCommonDataSource<OpenSearchDataSource> implements DataSource {
 
-    private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(OSDataSource.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(OSDataSource.class);
 
     private final OpenSearchDataSource ds = new OpenSearchDataSource();
 
@@ -58,7 +59,7 @@ public class OSDataSource extends AbstractCommonDataSource<OpenSearchDataSource>
             Properties properties = new Properties();
 
             if (map.containsKey(Constants.DATASOURCE_PROPERTY_HOST)) {
-                properties.put(HostConnectionProperty.KEY, (String) map.get(Constants.DATASOURCE_PROPERTY_HOST));
+                properties.put(HostConnectionProperty.KEY, map.get(Constants.DATASOURCE_PROPERTY_HOST));
             }
 
             if (map.containsKey(Constants.DATASOURCE_PROPERTY_PORT)) {
@@ -69,7 +70,7 @@ public class OSDataSource extends AbstractCommonDataSource<OpenSearchDataSource>
             }
 
             if (map.containsKey(Constants.DATASOURCE_PROPERTY_PATH)) {
-                properties.put(PathConnectionProperty.KEY, (String) map.get(Constants.DATASOURCE_PROPERTY_PATH));
+                properties.put(PathConnectionProperty.KEY, map.get(Constants.DATASOURCE_PROPERTY_PATH));
             }
 
             if (map.containsKey(Constants.DATASOURCE_PROPERTY_USESSL)) {
@@ -81,10 +82,10 @@ public class OSDataSource extends AbstractCommonDataSource<OpenSearchDataSource>
 
             if (map.containsKey(Constants.DATASOURCE_PROPERTY_PASSWORD)) {
                 properties.put(PasswordConnectionProperty.KEY,
-                        (String) map.get(Constants.DATASOURCE_PROPERTY_PASSWORD));
+                        map.get(Constants.DATASOURCE_PROPERTY_PASSWORD));
             }
             if (map.containsKey(Constants.DATASOURCE_PROPERTY_USERNAME)) {
-                properties.put(UserConnectionProperty.KEY, (String) map.get(Constants.DATASOURCE_PROPERTY_USERNAME));
+                properties.put(UserConnectionProperty.KEY, map.get(Constants.DATASOURCE_PROPERTY_USERNAME));
             }
 
             if (map.containsKey(Constants.DATASOURCE_PROPERTY_TRUSTSELFSIGNED)) {

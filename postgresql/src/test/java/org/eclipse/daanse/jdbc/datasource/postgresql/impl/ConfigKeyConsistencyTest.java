@@ -20,6 +20,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import org.eclipse.daanse.jdbc.datasource.postgresql.api.Constants;
@@ -65,7 +66,7 @@ class ConfigKeyConsistencyTest {
     }
 
     private static Set<String> derivedPropertyNames() {
-        Set<String> names = new java.util.TreeSet<>();
+        Set<String> names = new TreeSet<>();
         for (Method m : DsConfig.class.getMethods()) {
             if (m.isDefault()) {
                 names.add(propertyName(m.getName()));
@@ -75,7 +76,7 @@ class ConfigKeyConsistencyTest {
     }
 
     private static Set<String> constantValues() throws IllegalAccessException {
-        Set<String> values = new java.util.TreeSet<>();
+        Set<String> values = new TreeSet<>();
         for (Field f : Constants.class.getFields()) {
             if (Modifier.isStatic(f.getModifiers()) && f.getType() == String.class
                     && f.getName().startsWith("DATASOURCE_PROPERTY_")) {

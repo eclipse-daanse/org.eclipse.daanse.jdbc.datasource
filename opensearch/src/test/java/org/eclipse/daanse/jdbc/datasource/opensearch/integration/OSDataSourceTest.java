@@ -30,6 +30,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.cert.X509Certificate;
 import java.sql.Connection;
 import java.sql.ResultSet;
+import java.sql.Statement;
 import java.time.Duration;
 import java.util.Hashtable;
 
@@ -52,7 +53,6 @@ import org.osgi.test.common.service.ServiceAware;
 import org.osgi.test.junit5.cm.ConfigurationExtension;
 import org.osgi.test.junit5.context.BundleContextExtension;
 import org.osgi.test.junit5.service.ServiceExtension;
-import org.testcontainers.DockerClientFactory;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.containers.wait.strategy.HttpWaitStrategy;
 import org.testcontainers.containers.wait.strategy.WaitStrategy;
@@ -82,7 +82,7 @@ class OSDataSourceTest {
     }
 
     @Test
-    @WithFactoryConfiguration(factoryPid = org.eclipse.daanse.jdbc.datasource.opensearch.api.Constants.PID_DATASOURCE, name = "1", location = "?", properties = @Property(key = Constants.DATASOURCE_PROPERTY_HOST, value = LOCALHOST))
+    @WithFactoryConfiguration(factoryPid = Constants.PID_DATASOURCE, name = "1", location = "?", properties = @Property(key = Constants.DATASOURCE_PROPERTY_HOST, value = LOCALHOST))
     void serviceWithConfigurationTest(@InjectService(timeout = 5000) ServiceAware<DataSource> serviceAwareDataSource) //
             throws Exception {
 
@@ -92,7 +92,7 @@ class OSDataSourceTest {
 
     @Test
     void test(
-            @InjectConfiguration(withFactoryConfig = @WithFactoryConfiguration(factoryPid = org.eclipse.daanse.jdbc.datasource.opensearch.api.Constants.PID_DATASOURCE, name = "1", location = "?")) Configuration configuration,
+            @InjectConfiguration(withFactoryConfig = @WithFactoryConfiguration(factoryPid = Constants.PID_DATASOURCE, name = "1", location = "?")) Configuration configuration,
             @InjectService(cardinality = 0) ServiceAware<DataSource> saDataSource) //
             throws Exception {
 
@@ -132,7 +132,7 @@ class OSDataSourceTest {
 
             Thread.sleep(1000);
             Connection connection = saDataSource.waitForService(1000).getConnection();
-            java.sql.Statement statement = connection.createStatement();
+            Statement statement = connection.createStatement();
             ResultSet rs = statement.executeQuery("SELECT * FROM " + TABLE);
 
             boolean b = false;

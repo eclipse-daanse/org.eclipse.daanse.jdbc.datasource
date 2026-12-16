@@ -24,6 +24,7 @@ import java.util.concurrent.TimeUnit;
 
 import javax.sql.DataSource;
 
+import org.assertj.core.api.Assertions;
 import org.eclipse.daanse.jdbc.datasource.testkit.api.ActiveDatabase;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
@@ -61,7 +62,7 @@ class ManyShortConnectionsAreNotRefusedTest {
 
     @Test
     void aTestConnectionGivesUpOnADeadServerAfterTheReadTimeout() {
-        org.assertj.core.api.Assertions.assertThat(OracleDatabaseProvider.readTimeout().getProperty("oracle.jdbc.ReadTimeout"))
+        Assertions.assertThat(OracleDatabaseProvider.readTimeout().getProperty("oracle.jdbc.ReadTimeout"))
                 .isEqualTo(Long.toString(OracleDatabaseProvider.DEFAULT_READ_TIMEOUT_MILLIS));
     }
 

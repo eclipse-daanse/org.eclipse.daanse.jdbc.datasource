@@ -15,7 +15,6 @@ package org.eclipse.daanse.jdbc.datasource.mysql.impl;
 
 import java.sql.SQLException;
 import java.util.Map;
-import java.util.function.Supplier;
 
 import org.eclipse.daanse.jdbc.datasource.mysql.api.Constants;
 

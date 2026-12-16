@@ -28,6 +28,7 @@ import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.ServiceScope;
 import org.osgi.service.metatype.annotations.Designate;
 import org.postgresql.ds.PGConnectionPoolDataSource;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Designate(ocd = CpDsConfig.class, factory = true)
@@ -35,7 +36,7 @@ import org.slf4j.LoggerFactory;
 @DataSourceMetaData(subprotocol = Constants.SUBPROTOCOL)
 public class ConnectionPoolDataSourceService extends AbstractConnectionPoolDataSource
         implements ConnectionPoolDataSource {
-    private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(ConnectionPoolDataSourceService.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(ConnectionPoolDataSourceService.class);
 
     private PGConnectionPoolDataSource ds;
 

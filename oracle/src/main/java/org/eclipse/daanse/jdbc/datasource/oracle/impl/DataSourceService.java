@@ -18,6 +18,7 @@ import java.util.Map;
 
 import javax.sql.DataSource;
 
+import oracle.jdbc.datasource.impl.OracleDataSource;
 import org.eclipse.daanse.jdbc.datasource.common.AbstractDataSource;
 import org.eclipse.daanse.jdbc.datasource.common.DataSourceCommonUtils;
 import org.eclipse.daanse.jdbc.datasource.common.annotation.prototype.DataSourceMetaData;
@@ -28,20 +29,21 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.ServiceScope;
 import org.osgi.service.metatype.annotations.Designate;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Designate(ocd = DsConfig.class, factory = true)
 @Component(service = DataSource.class, scope = ServiceScope.SINGLETON, configurationPid = Constants.PID_DATASOURCE, immediate = true)
 @DataSourceMetaData(subprotocol = Constants.SUBPROTOCOL)
 public class DataSourceService extends AbstractDataSource {
-    private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(DataSourceService.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(DataSourceService.class);
 
-    private oracle.jdbc.datasource.impl.OracleDataSource ds;
+    private OracleDataSource ds;
 
     @Activate
     public DataSourceService(Map<String, Object> configMap) throws SQLException {
         super();
-        this.ds = new oracle.jdbc.datasource.impl.OracleDataSource();
+        this.ds = new OracleDataSource();
 
         try {
             Util.doConfig(ds, configMap);
