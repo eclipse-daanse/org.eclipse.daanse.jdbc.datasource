@@ -128,8 +128,7 @@ public class Util {
 
     private static String getStringValue(Map<String, Object> configMap, String key, String defaultValue) {
         Object value = configMap.get(key);
-        if (value instanceof String) {
-            String strValue = (String) value;
+        if (value instanceof String strValue) {
             return strValue.trim().isEmpty() ? defaultValue : strValue;
         }
         return defaultValue;
@@ -137,12 +136,12 @@ public class Util {
 
     private static Integer getIntegerValue(Map<String, Object> configMap, String key, Integer defaultValue) {
         Object value = configMap.get(key);
-        if (value instanceof Integer) {
-            return (Integer) value;
+        if (value instanceof Integer integer) {
+            return integer;
         }
-        if (value instanceof String) {
+        if (value instanceof String string) {
             try {
-                return Integer.parseInt((String) value);
+                return Integer.parseInt(string);
             } catch (NumberFormatException e) {
                 return defaultValue;
             }
@@ -152,11 +151,11 @@ public class Util {
 
     private static Boolean getBooleanValue(Map<String, Object> configMap, String key, Boolean defaultValue) {
         Object value = configMap.get(key);
-        if (value instanceof Boolean) {
-            return (Boolean) value;
+        if (value instanceof Boolean boolean1) {
+            return boolean1;
         }
-        if (value instanceof String) {
-            return Boolean.parseBoolean((String) value);
+        if (value instanceof String string) {
+            return Boolean.parseBoolean(string);
         }
         return defaultValue;
     }

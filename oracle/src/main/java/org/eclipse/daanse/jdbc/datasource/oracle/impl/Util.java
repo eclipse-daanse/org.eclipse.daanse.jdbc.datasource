@@ -36,11 +36,11 @@ public class Util {
 
         if (configMap.containsKey(Constants.DATASOURCE_PROPERTY_PORTNUMBER)) {
             Object portObj = configMap.get(Constants.DATASOURCE_PROPERTY_PORTNUMBER);
-            if (portObj instanceof Integer) {
-                ds.setPortNumber((Integer) portObj);
-            } else if (portObj instanceof String) {
+            if (portObj instanceof Integer integer) {
+                ds.setPortNumber(integer);
+            } else if (portObj instanceof String string) {
                 try {
-                    int port = Integer.parseInt((String) portObj);
+                    int port = Integer.parseInt(string);
                     ds.setPortNumber(port);
                 } catch (NumberFormatException e) {
                     // ignore, do not set port
