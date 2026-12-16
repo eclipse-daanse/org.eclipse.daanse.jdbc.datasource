@@ -123,7 +123,7 @@ public class Util {
                     ds.setPortNumbers(port);
                     break;
                 case Integer[] port:
-                    Integer[] portArray = (Integer[]) port;
+                    Integer[] portArray = port;
                     int[] ports = new int[portArray.length];
                     for (int i = 0; i < portArray.length; i++) {
                         ports[i] = portArray[i];

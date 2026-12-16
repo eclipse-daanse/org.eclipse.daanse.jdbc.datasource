@@ -12,14 +12,11 @@
  */
 package org.eclipse.daanse.jdbc.datasource.testkit.derby;
 
-import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
-
-import javax.sql.DataSource;
 
 import org.apache.derby.jdbc.EmbeddedDataSource;
 import org.eclipse.daanse.jdbc.datasource.testkit.api.ActiveDatabase;

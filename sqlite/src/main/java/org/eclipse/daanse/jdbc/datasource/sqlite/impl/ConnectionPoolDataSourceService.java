@@ -30,6 +30,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.ServiceScope;
 import org.osgi.service.metatype.annotations.Designate;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.sqlite.javax.SQLiteConnectionPoolDataSource;
 
@@ -38,7 +39,7 @@ import org.sqlite.javax.SQLiteConnectionPoolDataSource;
 @DataSourceMetaData(subprotocol = SUBPROTOCOL)
 public class ConnectionPoolDataSourceService extends AbstractConnectionPoolDataSource
         implements ConnectionPoolDataSource {
-    private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(ConnectionPoolDataSourceService.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(ConnectionPoolDataSourceService.class);
 
     private SQLiteConnectionPoolDataSource ds;
 

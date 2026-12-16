@@ -27,6 +27,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.ServiceScope;
 import org.osgi.service.metatype.annotations.Designate;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.microsoft.sqlserver.jdbc.SQLServerXADataSource;
@@ -35,7 +36,7 @@ import com.microsoft.sqlserver.jdbc.SQLServerXADataSource;
 @Component(service = XADataSource.class, scope = ServiceScope.SINGLETON, configurationPid = Constants.PID_DATASOURCE_XA)
 @DataSourceMetaData(subprotocol = Constants.SUBPROTOCOL)
 public class XADataSourceService extends AbstractXADataSource {
-    private static final org.slf4j.Logger LOGGER = LoggerFactory.getLogger(XADataSourceService.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(XADataSourceService.class);
 
     private SQLServerXADataSource ds;
 

@@ -12,11 +12,14 @@
  */
 package org.eclipse.daanse.jdbc.datasource.testkit.oracle;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.Properties;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import java.util.concurrent.TimeUnit;
 
 import oracle.jdbc.pool.OracleDataSource;
 import org.eclipse.daanse.jdbc.datasource.testkit.api.ActiveDatabase;
@@ -153,8 +156,8 @@ public class OracleDatabaseProvider implements DatabaseProvider {
     }
 
     /** The driver's read timeout for a test connection, as {@link #READ_TIMEOUT_PROPERTY} sets it. */
-    static java.util.Properties readTimeout() {
-        java.util.Properties properties = new java.util.Properties();
+    static Properties readTimeout() {
+        Properties properties = new Properties();
         long millis = Long.getLong(READ_TIMEOUT_PROPERTY, DEFAULT_READ_TIMEOUT_MILLIS);
         if (millis > 0) {
             properties.setProperty("oracle.jdbc.ReadTimeout", Long.toString(millis));
@@ -185,7 +188,7 @@ public class OracleDatabaseProvider implements DatabaseProvider {
                 throw new IllegalStateException("setting processes=" + processes + " failed: " + result.getStdout()
                         + result.getStderr());
             }
-        } catch (java.io.IOException e) {
+        } catch (IOException e) {
             throw new IllegalStateException("setting processes=" + processes + " failed", e);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
@@ -196,7 +199,7 @@ public class OracleDatabaseProvider implements DatabaseProvider {
 
     /** Until the restarted instance has registered its service with the listener again, a connection is refused. */
     private static void awaitConnectable(OracleContainer c) {
-        long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(120);
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(120);
         SQLException last = null;
         while (System.nanoTime() < deadline) {
             try {
